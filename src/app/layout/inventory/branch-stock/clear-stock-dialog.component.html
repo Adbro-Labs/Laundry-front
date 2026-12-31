@@ -1,0 +1,41 @@
+<h2 mat-dialog-title>Clear Used Stock: {{ data.branchName }}</h2>
+
+<mat-dialog-content>
+  <p>Enter how much was used. It is taken off the branch's stock.</p>
+
+  <div class="item-row" *ngFor="let item of data.items; let i = index">
+    <span>
+      {{ item.itemName }}
+      <small>{{ item.currentStock }} {{ item.unit }} in stock</small>
+    </span>
+    <mat-form-field class="quantity-field">
+      <mat-label>Used</mat-label>
+      <input
+        matInput
+        type="number"
+        min="0"
+        [attr.max]="item.currentStock"
+        [formControl]="quantityControl(i)"
+      />
+      <mat-error>Enter 0 to {{ item.currentStock }}</mat-error>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field class="remarks-field">
+    <mat-label>Remarks</mat-label>
+    <input matInput [formControl]="remarks" />
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="close()">Cancel</button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    [disabled]="quantities.invalid || usedItems.length === 0"
+    (click)="save()"
+  >
+    Clear Stock
+  </button>
+</mat-dialog-actions>

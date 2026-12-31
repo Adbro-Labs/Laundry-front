@@ -24,6 +24,7 @@
             <th>Payment Method</th>
             <th>Reference Number</th>
             <th>Settled Date</th>
+            <th>Cheque</th>
           </tr>
         </thead>
         <tbody>
@@ -54,6 +55,13 @@
             <td>{{ payment.paymentMethod || '-' }}</td>
             <td>{{ payment.referenceNumber || '-' }}</td>
             <td>{{ payment.paymentDate | date: 'medium' }}</td>
+            <td>
+              <ng-container *ngIf="payment.chequeDate; else notCheque">
+                {{ payment.chequeDate | date: 'mediumDate' : 'UTC' }},
+                {{ payment.chequeStatus | lowercase }}
+              </ng-container>
+              <ng-template #notCheque>-</ng-template>
+            </td>
           </tr>
         </tbody>
       </table>

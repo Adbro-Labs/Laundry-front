@@ -62,14 +62,27 @@
           <a
             mat-list-item
             [routerLinkActive]="'active'"
+            [routerLinkActiveOptions]="{ exact: true }"
             [routerLink]="['/inventory/payments']"
             ><mat-icon>payments</mat-icon> Supplier Payments</a
           >
           <a
             mat-list-item
             [routerLinkActive]="'active'"
+            [routerLink]="['/inventory/payments/cheques']"
+            ><mat-icon>event</mat-icon> Post-dated Cheques</a
+          >
+          <a
+            mat-list-item
+            [routerLinkActive]="'active'"
             [routerLink]="['/inventory/allocations']"
             ><mat-icon>swap_horiz</mat-icon> Stock Allocation</a
+          >
+          <a
+            mat-list-item
+            [routerLinkActive]="'active'"
+            [routerLink]="['/inventory/branch-stock']"
+            ><mat-icon>store</mat-icon> Branch Stock</a
           >
           <a
             mat-list-item
@@ -135,6 +148,13 @@
           [routerLinkActive]="'active'"
           [routerLink]="['/orders']"
           ><mat-icon>build</mat-icon> Orders</a
+        >
+        <a
+          *ngIf="userType != 'ADMIN'"
+          mat-list-item
+          [routerLinkActive]="'active'"
+          [routerLink]="['/inventory/branch-stock']"
+          ><mat-icon>inventory</mat-icon> Branch Stock</a
         >
         <a
           mat-list-item

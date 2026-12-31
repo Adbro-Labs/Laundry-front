@@ -1,0 +1,47 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.branch-field {
+  width: min(100%, 420px);
+}
+
+.table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 6px;
+  text-align: left;
+}
+
+th {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+th.amount,
+td.amount {
+  text-align: right;
+}
+
+td.empty,
+.empty-state {
+  padding: 24px;
+  color: #999;
+  text-align: center;
+}

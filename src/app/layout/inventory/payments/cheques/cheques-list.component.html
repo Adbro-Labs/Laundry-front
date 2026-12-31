@@ -1,0 +1,85 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Post-dated Cheques</h2>
+    <span *ngIf="pendingTotal > 0">
+      Still to clear: <strong>{{ pendingTotal | appCurrency }}</strong>
+    </span>
+  </div>
+
+  <mat-button-toggle-group [formControl]="showControl" aria-label="Show">
+    <mat-button-toggle value="PENDING">To clear</mat-button-toggle>
+    <mat-button-toggle value="ALL">All</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  <div class="table-wrapper" *ngIf="cheques.length > 0">
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th>Cheque Date</th>
+            <th>Cheque Number</th>
+            <th>Supplier</th>
+            <th>Invoice Number(s)</th>
+            <th class="amount">Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cheque of cheques" [class.due]="isDue(cheque)">
+            <td>{{ cheque.chequeDate | date: 'mediumDate' : 'UTC' }}</td>
+            <td>{{ cheque.referenceNumber || '-' }}</td>
+            <td>{{ cheque.supplierName || '-' }}</td>
+            <td>
+              <ng-container
+                *ngFor="let invoice of cheque.invoiceLinks; let last = last"
+              >
+                <button
+                  class="invoice-link"
+                  type="button"
+                  (click)="viewInvoice(invoice._id)"
+                >
+                  {{ invoice.invoiceNumber }}
+                </button>
+                <span *ngIf="!last">, </span>
+              </ng-container>
+            </td>
+            <td class="amount">{{ cheque.amount | appCurrency }}</td>
+            <td>{{ statusText(cheque) }}</td>
+            <td class="actions">
+              <ng-container *ngIf="cheque.chequeStatus === 'PENDING'">
+                <button
+                  mat-stroked-button
+                  color="primary"
+                  (click)="setStatus(cheque, 'CLEARED')"
+                >
+                  Cleared
+                </button>
+                <button
+                  mat-stroked-button
+                  color="warn"
+                  (click)="setStatus(cheque, 'BOUNCED')"
+                >
+                  Bounced
+                </button>
+              </ng-container>
+              <span *ngIf="cheque.chequeStatusDate">
+                {{ cheque.chequeStatusDate | date: 'mediumDate' }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && cheques.length === 0">
+    <p>
+      {{
+        showControl.value === 'PENDING'
+          ? 'No cheques waiting to clear'
+          : 'No cheques found'
+      }}
+    </p>
+  </div>
+</div>
