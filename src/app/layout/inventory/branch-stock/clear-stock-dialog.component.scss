@@ -1,0 +1,19 @@
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  small {
+    display: block;
+    color: #757575;
+  }
+}
+
+.quantity-field {
+  width: 140px;
+}
+
+.remarks-field {
+  width: 100%;
+}

@@ -33,6 +33,18 @@ export class PaymentService {
     return this.http.get(url);
   }
 
+  // show: 'PENDING' for the cheques still to clear, 'ALL' for every cheque
+  getCheques(show: string) {
+    const url = environment.apiUrl + `purchase-payment?cheques=${show}`;
+    return this.http.get(url);
+  }
+
+  updateChequeStatus(paymentId: string, chequeStatus: string) {
+    const url =
+      environment.apiUrl + `purchase-payment/${paymentId}/cheque-status`;
+    return this.http.post(url, { chequeStatus });
+  }
+
   getPaymentHistory(search = '') {
     const params = new URLSearchParams({ search });
     const url = environment.apiUrl + `purchase-payment?${params.toString()}`;

@@ -147,14 +147,18 @@ export class PurchaseInvoiceListComponent implements OnInit {
         .subscribe(
           () => {
             this.selectedInvoices.clear();
-            this.snackBar.open('Invoice(s) settled successfully', 'OK', {
-              duration: 2000,
-            });
+            this.snackBar.open(
+              result.paymentMethod === 'CHEQUE'
+                ? 'Cheque saved. Find it under Post-dated Cheques'
+                : 'Invoice(s) settled successfully',
+              'OK',
+              { duration: 3000 }
+            );
             this.loadInvoices();
           },
-          () => {
+          err => {
             this.snackBar.open(
-              'Something went wrong. Please try again.',
+              err?.error?.message || 'Something went wrong. Please try again.',
               'OK',
               {
                 duration: 2000,
@@ -204,7 +208,7 @@ export class PurchaseInvoiceListComponent implements OnInit {
   }
 
   canEdit(invoice: any): boolean {
-    if (!invoice?.createdAt) return false;
+    if (!invoice?.createdAt || invoice.status !== 'Pending') return false;
 
     const createdAt = new Date(invoice.createdAt).getTime();
     const age = Date.now() - createdAt;

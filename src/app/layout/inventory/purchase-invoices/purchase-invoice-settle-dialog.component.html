@@ -52,8 +52,11 @@
   </mat-form-field>
 
   <mat-form-field class="reference-number">
-    <mat-label>Reference Number</mat-label>
+    <mat-label>{{
+      paymentMethod.value === 'CHEQUE' ? 'Cheque Number' : 'Reference Number'
+    }}</mat-label>
     <input matInput [formControl]="referenceNumber" />
+    <mat-error>Cheque number is required</mat-error>
   </mat-form-field>
 
   <mat-form-field class="cheque-date" *ngIf="paymentMethod.value === 'CHEQUE'">
@@ -63,6 +66,9 @@
       Cheque date is required
     </mat-error>
   </mat-form-field>
+  <p *ngIf="paymentMethod.value === 'CHEQUE'">
+    The invoice(s) stay owing until you mark the cheque as cleared.
+  </p>
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
@@ -75,6 +81,7 @@
     [disabled]="
       payingAmount.invalid ||
       paymentMethod.invalid ||
+      referenceNumber.invalid ||
       (paymentMethod.value === 'CHEQUE' && chequeDate.invalid)
     "
   >

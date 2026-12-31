@@ -148,7 +148,7 @@ export class PurchaseInvoiceFormComponent implements OnInit {
   }
 
   canEdit(invoice: any): boolean {
-    if (!invoice?.createdAt) return false;
+    if (!invoice?.createdAt || invoice.status !== 'Pending') return false;
 
     const createdAt = new Date(invoice.createdAt).getTime();
     const age = Date.now() - createdAt;
@@ -179,7 +179,7 @@ export class PurchaseInvoiceFormComponent implements OnInit {
   save() {
     if (this.isReadOnly) {
       this.snackBar.open(
-        'Invoices older than 48 hours cannot be edited',
+        'Only pending invoices from the last 48 hours can be edited',
         'OK',
         {
           duration: 2000,
@@ -233,7 +233,9 @@ export class PurchaseInvoiceFormComponent implements OnInit {
         const message =
           error?.error?.code === 'DUPLICATE_INVOICE_NUMBER'
             ? 'Invoice number already exists. Please use a different number.'
-            : 'Something went wrong. Please try again.';
+            : error?.error?.code === 'PURCHASE_INVOICE_NOT_EDITABLE'
+              ? error.error.message
+              : 'Something went wrong. Please try again.';
         this.snackBar.open(message, 'OK', {
           duration: 2000,
         });

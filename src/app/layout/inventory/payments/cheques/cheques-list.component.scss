@@ -1,0 +1,50 @@
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.table-wrapper {
+  width: 100%;
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.amount {
+  text-align: right;
+}
+
+.due {
+  background: #fff3e0;
+}
+
+.actions {
+  white-space: nowrap;
+
+  button + button {
+    margin-left: 8px;
+  }
+}
+
+.invoice-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1976d2;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 48px 24px;
+  color: #999;
+  text-align: center;
+}

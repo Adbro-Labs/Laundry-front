@@ -41,18 +41,23 @@ export class PurchaseInvoiceSettleDialogComponent {
     this.paymentMethod.valueChanges.subscribe(value => {
       if (value === 'CHEQUE') {
         this.chequeDate.setValidators(Validators.required);
+        this.referenceNumber.setValidators([
+          Validators.required,
+          Validators.pattern(/\S/),
+        ]);
       } else {
         this.chequeDate.clearValidators();
+        this.referenceNumber.clearValidators();
         this.chequeDate.setValue('');
       }
       this.chequeDate.updateValueAndValidity();
+      this.referenceNumber.updateValueAndValidity();
     });
   }
 
   settle(): void {
     if (this.payingAmount.invalid || this.paymentMethod.invalid) return;
-    if (this.paymentMethod.value === 'CHEQUE' && this.chequeDate.invalid)
-      return;
+    if (this.referenceNumber.invalid || this.chequeDate.invalid) return;
     this.dialogRef.close({
       payingAmount: this.payingAmount.value,
       paymentMethod: this.paymentMethod.value,
